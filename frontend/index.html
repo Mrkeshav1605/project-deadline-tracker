@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Deadline Tracker</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Project Deadline Tracker</h1>
+      <button id="toggle-form" class="btn btn-primary" type="button" aria-expanded="false" aria-controls="project-form">+ Add project</button>
+    </header>
+
+    <section id="form-section" class="card" hidden>
+      <h2>Add project</h2>
+      <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+      <form id="project-form" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" required />
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+            <option value="on_hold">On hold</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="deadline">Deadline <span class="hint">(optional)</span></label>
+          <input id="deadline" name="deadline" type="date" />
+        </div>
+        <div class="field">
+          <label for="budget">Budget (₹)</label>
+          <input id="budget" name="budget" type="number" min="0" step="any" required />
+        </div>
+        <div class="field">
+          <label for="spentAmount">Amount spent (₹)</label>
+          <input id="spentAmount" name="spentAmount" type="number" min="0" step="any" required />
+        </div>
+        <div class="form-actions">
+          <button id="submit-btn" class="btn btn-primary" type="submit">Create project</button>
+          <button id="cancel-btn" class="btn" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <label for="status-filter">Filter by status</label>
+      <select id="status-filter">
+        <option value="">All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="on_hold">On hold</option>
+      </select>
+    </section>
+
+    <section id="list-state" aria-live="polite"></section>
+
+    <div class="table-wrap">
+      <table id="projects-table" hidden>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th class="num">Budget</th>
+            <th class="num">Spent</th>
+          </tr>
+        </thead>
+        <tbody id="projects-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

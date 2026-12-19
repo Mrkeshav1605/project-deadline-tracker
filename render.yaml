@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: project-deadline-tracker
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/projects
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

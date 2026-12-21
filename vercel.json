@@ -1,0 +1,22 @@
+{
+  "buildCommand": null,
+  "outputDirectory": "frontend",
+  "rewrites": [
+    {
+      "source": "/api/projects",
+      "destination": "https://project-deadline-tracker-pri7.onrender.com/api/projects"
+    },
+    {
+      "source": "/api/projects/:path*",
+      "destination": "https://project-deadline-tracker-pri7.onrender.com/api/projects/:path*"
+    },
+    {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ]
+}

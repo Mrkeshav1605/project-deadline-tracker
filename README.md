@@ -14,7 +14,19 @@ npm start
 
 Then open **http://localhost:5000/projects**.
 
-- The Express server serves both the API (`/api/projects`) and the frontend (`/projects`), so there is a single command and no CORS setup.
+## 1.1 Deploy the Frontend on Vercel
+
+The repository includes a `vercel.json` configured to deploy the files in `frontend/` as a static Vercel project. API requests are proxied to the Render backend at `https://project-deadline-tracker-pri7.onrender.com`:
+
+```bash
+npx vercel
+```
+
+For the production deployment, choose the repository root as the Vercel project root and use the default settings. Vercel will use `frontend/` as the output directory.
+
+Render is configured as an API-only service (`SERVE_FRONTEND=false`), while local development continues to serve the frontend from Express. Visit `/api/projects` on Render for the API; open the Vercel URL for the frontend.
+
+- Locally, the Express server serves both the API (`/api/projects`) and the frontend (`/projects`), so there is a single command and no CORS setup.
 - The SQLite database file is created automatically at `backend/data/projects.db` and seeded with the five supplied projects on first launch. Delete that file to reset the data.
 - Environment variables (all optional, see `backend/.env.example`): `PORT` (default `5000`), `DB_PATH` (default `backend/data/projects.db`).
 

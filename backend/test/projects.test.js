@@ -8,9 +8,9 @@ const { createDb } = require('../src/db');
 const { createProjectRepository } = require('../src/projectRepository');
 const { createApp } = require('../src/app');
 
-async function startApp(db) {
+async function startApp(db, options) {
   const repo = createProjectRepository(db);
-  const server = createApp(repo).listen(0, '127.0.0.1');
+  const server = createApp(repo, options).listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
   const address = server.address();
   return {
@@ -18,6 +18,25 @@ async function startApp(db) {
     baseUrl: `http://127.0.0.1:${address.port}`,
   };
 }
+
+test('API-only deployment does not serve the frontend', async (t) => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'deadline-tracker-'));
+  const db = createDb(path.join(tempDir, 'projects.db'));
+  const app = await startApp(db, { serveFrontend: false });
+  t.after(async () => {
+    await new Promise((resolve) => app.server.close(resolve));
+    db.close();
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  });
+
+  const result = await api(app.baseUrl, 'GET', '/');
+  assert.equal(result.status, 200);
+  assert.equal(result.data.endpoints.projects, '/api/projects');
+
+  const frontendRoute = await api(app.baseUrl, 'GET', '/projects');
+  assert.equal(frontendRoute.status, 404);
+  assert.equal(frontendRoute.data.error, 'Route not found');
+});
 
 async function api(baseUrl, method, route, body) {
   const options = { method, headers: {} };
